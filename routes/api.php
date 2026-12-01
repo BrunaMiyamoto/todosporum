@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AprendaApiController;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\PostagemApiController;
 use Illuminate\Http\Request;
