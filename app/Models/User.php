@@ -27,10 +27,13 @@ class User extends Authenticatable
         'nome',
         'email',
         'password',
+        'firebase_uid',
         'cpf',
         'dt_nasc',
         'nome_social',
         'contato',
+        'termos_aceitos_em',
+        'compartilhar_dados',
         'perfil',
         'cep',
         'rua',
@@ -59,6 +62,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'termos_aceitos_em' => 'datetime',
+            'compartilhar_dados' => 'boolean',
         ];
     }
 }

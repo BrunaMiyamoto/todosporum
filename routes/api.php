@@ -9,11 +9,24 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// Autenticação tradicional
+Route::post('/login', [AuthApiController::class, 'login']);
 
+// Autenticação Firebase
 
-Route::apiResource('postagens', PostagemApiController::class);
-Route::post('/login', [AuthApiController::class, "login"]);
-Route::post('/logout', [AuthApiController::class, 'logout'])->middleware("auth:sanctum");
+Route::post('/firebase-login', [AuthApiController::class, 'firebaseLogin']);
+// Cadastro Firebase
+Route::post('/firebase-register', [AuthApiController::class, 'firebaseRegister']);
 
-Route::apiResource("postagens", PostagemApiController::class)->except(["index", "show"])->middleware("auth:sanctum");
-Route::apiResource("postagens", PostagemApiController::class)->only(["index", "show"]);
+// Logout protegido
+Route::post('/logout', [AuthApiController::class, 'logout'])
+    ->middleware('auth:sanctum');
+
+// Postagens: criação, edição e exclusão protegidas
+Route::apiResource('postagens', PostagemApiController::class)
+    ->except(['index', 'show'])
+    ->middleware('auth:sanctum');
+
+// Postagens: consulta pública
+Route::apiResource('postagens', PostagemApiController::class)
+    ->only(['index', 'show']);
