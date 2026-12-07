@@ -26,7 +26,7 @@
 
     <div class="titulosecao px-[20px] md:px-0">
         <h2 class="pt-[20px] mx-auto text-start text-[#05668d] text-[16px] max-w-[950px] font-bold">DESTAQUES</h2>
-        <p class="pt-[10px] pb-[20px] my-[10px] mx-auto text-start text-[#333] text-[12px] max-w-[950px]">
+        <p class="pt-[10px] pb-[20px] my-[10px] mx-auto text-start text-[#333] text-[14px] max-w-[950px]">
             Vídeos curtos e objetivos, desenvolvidos para quem busca uma
             compreensão rápida e acessível sobre temas políticos.
         </p>
@@ -79,7 +79,7 @@
 
     <div class="titulosecao px-[20px] md:px-0">
         <h2 class="pt-[20px] mx-auto text-start text-[#05668d] text-[16px] max-w-[950px] font-bold">VÍDEOS</h2>
-        <p class="pt-[10px] pb-[20px] my-[10px] mx-auto text-start text-[#333] text-[12px] max-w-[950px]">
+        <p class="pt-[10px] pb-[20px] my-[10px] mx-auto text-start text-[#333] text-[14px] max-w-[950px]">
             Nossos vídeos oferecem análises aprofundadas e explicações
             detalhadas sobre temas políticos de relevância nacional e
             internacional.

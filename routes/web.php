@@ -5,16 +5,14 @@ use App\Http\Controllers\Admin\AprendaSobreController;
 use App\Http\Controllers\Admin\PostagemController;
 
 use App\Http\Controllers\Admin\PerfilController;
-use App\Http\Controllers\Admin\PerfilPublicoController;
-use App\Http\Controllers\Admin\SegurPrivaController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\CadastroUsuarioController;
 use App\Http\Controllers\ComentarioController;
 use App\Http\Controllers\homeController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\RegistroUsuarioController;
-use App\Models\Postagem;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\FirebaseWebAuthController;
+use Illuminate\Auth\Middleware\Authenticate;
 
 Route::get("/", [homeController::class, "home"])->name("home");
 
@@ -23,6 +21,8 @@ Route::get("/forumduvidas", [homeController::class, "forumDuvidas"])->name("foru
 Route::get("/forumprojetos", [homeController::class, "forumProjetos"])->name("forumProjetos");
 
 Route::get("/forumreclamacoes", [homeController::class, "forumReclamacoes"])->name("forumReclamacoes");
+
+Route::get("/postagem/{id}", [homeController::class, "postagem"])->name("forumPostagem");
 
 Route::get("/aprendavideos", [homeController::class, "aprendaVideos"])->name("aprendaVideos");
 
@@ -51,11 +51,33 @@ Route::get("/segurancaprivacidade", [homeController::class, "segurancaPrivacidad
 Route::get("/termosdeuso", [homeController::class, "termosUso"])->name("termosUso");
 
 
+Route::get('/faq', [homeController::class, 'faq'])->name('faq');
+
+
 Route::get("/cadastro", [CadastroUsuarioController::class, "create"])->name("cadastro");
 
 Route::post("/cadastro", [CadastroUsuarioController::class, "store"]);
 
 
+
+// Autenticação Firebase Web
+Route::post('/firebase/web-login', [
+    FirebaseWebAuthController::class,
+    'login'
+])->name('firebase.web.login')
+    ->withoutMiddleware([Authenticate::class]);
+
+Route::post('/firebase/web-register', [
+    FirebaseWebAuthController::class,
+    'register'
+])->name('firebase.web.register')
+    ->withoutMiddleware([Authenticate::class]);
+
+Route::post('/firebase/link-account', [
+    FirebaseWebAuthController::class,
+    'linkExisting'
+])->name('firebase.web.link')
+    ->withoutMiddleware([Authenticate::class]);
 
 
 //ROTAS DE ARQUIVOS DE AUTENTICAÇÃO 
@@ -80,16 +102,21 @@ Route::middleware('auth')->group(function () {
         Route::put("/dashboard/usuarios/promover/{id}", [UsuarioController::class, "promover"])->name("admin.usuarios.promover");
     });
 
+
+
     Route::middleware(['auth', 'moderador'])->group(function () {
 
         Route::get("/dashboard/moderacao", [PostagemController::class, "moderacao"])->name("admin.postagem.moderacao");
     });
+
+    //INTERAÇÕES COM AS POSTAGENS
 
     Route::put("/postagens/curtir/{id}", [PostagemController::class, "curtir"])->name("postagem.curtir");
 
     Route::post("/comentarios", [ComentarioController::class, "store"])->name("comentario.armazenar");
 
     Route::delete("/comentarios/excluir/{id}", [ComentarioController::class, "destroy"])->name("comentario.excluir");
+
 
 
     //ACESSIBILIDADE

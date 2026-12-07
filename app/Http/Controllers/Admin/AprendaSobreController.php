@@ -12,11 +12,22 @@ class AprendaSobreController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $aprendaPost = Aprenda_sobre::orderByDesc('update_at')->paginate(3);
+        $tipoSelecionado = $request->query('tipo');
+        $query = Aprenda_sobre::query()->orderByDesc('updated_at');
+
+        if (in_array($tipoSelecionado, ['artigo', 'video'], true)) {
+            $query->where('tipo', $tipoSelecionado);
+        } else {
+            $tipoSelecionado = null;
+        }
+
+        $aprendaPost = $query->paginate(3)->withQueryString();
+
         return view("admin.aprendaSobre.index", [
-            "aprendaPost" => $aprendaPost
+            "aprendaPost" => $aprendaPost,
+            "tipoSelecionado" => $tipoSelecionado,
         ]);
     }
 

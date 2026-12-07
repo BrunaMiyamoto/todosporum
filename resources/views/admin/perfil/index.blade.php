@@ -115,6 +115,12 @@
                         <p class=" text-[#333333] pt-2.5 " name="nome_usuario" id="nome_usuario">
                             {{ $perfil->nome_usuario }}</p>
                     </div>
+                    <div class="pt-5 grid">
+
+                        <label for="num_usuario" class="text-[#05668d] font-bold text-sm">Numero de usuário:</label>
+                        <p class=" text-[#333333] pt-2.5 " name="num_usuario" id="num_usuario"> Usuário0{{ $perfil->id }}
+                        </p>
+                    </div>
                     <div class="pt-5 pb-6 grid">
                         <label for="descricao" class="text-[#05668d] font-bold text-sm">Descrição:</label>
                         <p class=" text-[#333333] pt-2.5 " name="descricao" id="descricao">

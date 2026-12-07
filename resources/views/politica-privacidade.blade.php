@@ -135,15 +135,10 @@
             sistema ou mudanças legislativas. Recomendamos a consulta periódica desta página. Notificaremos os usuários
             cadastrados em caso de alterações significativas.
 
-            8. Encarregado de Proteção de Dados (DPO) e Contato
             Para exercer seus direitos de titular, tirar dúvidas ou fazer solicitações relativas à privacidade dos seus
-            dados, entre em contato com nosso Encarregado pelo Tratamento de Dados Pessoais (DPO):
+            dados, entre em contato através do nosso endereço de e-mail:
+            todosporum@gmail.com
 
-            Encarregado (DPO): [Nome do Responsável ou Equipe de Privacidade]
-
-            E-mail de Contato: [seu-email@sua-empresa.com.br]
-
-            Endereço do Escritório: [Endereço Físico Completo, se houver, ou Cidade/Estado - Marília/SP]
         </p>
     </div>
 @endsection

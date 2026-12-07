@@ -1,6 +1,10 @@
 @extends('layouts.site')
 
 @section('conteudo')
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger intent="WELCOME" chat-title="todosporum" agent-id="5b737b30-d2b2-4c9f-ad08-23768343f282" language-code="pt-br"
+        chat-icon="{{ asset('assets/img/logo branco.png') }}"
+        style="--df-messenger-button-titlebar-color: #05668d;"></df-messenger>
     <div class="relative bg-cover bg-no-repeat bg-center max-h-[900px] min-h-80"
         style="background-image: url('{{ asset('assets/img/pexels-cytonn-955389.jpg') }}')">
         <div class="absolute inset-0 bg-gradient-to-r from-sky-900 to-slate-500 mix-blend-multiply"></div>

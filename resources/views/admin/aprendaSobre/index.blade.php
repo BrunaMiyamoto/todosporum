@@ -85,7 +85,7 @@
 
 
         <div
-            class="bg-white overflow-hidden shadow-[0px_0px_6px_rgba(0,0,0,0.5)] rounded-lg sm:rounded-lg py-10 px-14 mx-auto">
+            class="w-full bg-white overflow-hidden shadow-[0px_0px_6px_rgba(0,0,0,0.5)] rounded-lg sm:rounded-lg py-10 px-14 mx-auto">
 
             <div class="flex justify-between">
                 <p class="font-bold text-xl pb-3">APRENDA SOBRE</p>
@@ -94,6 +94,32 @@
             </div>
 
             <p class="border-t border-slate-500 "></p>
+
+            <div class="flex flex-wrap gap-3 pt-5">
+                <a href="{{ route('admin.aprendaSobre.index') }}" @class([
+                    'rounded-md px-4 py-2 font-semibold',
+                    'bg-[#629643] text-white' => !$tipoSelecionado,
+                    'bg-[#ebf2fa] text-[#05668d] hover:bg-[#dce8f4]' => $tipoSelecionado,
+                ])>
+                    Todos
+                </a>
+                <a href="{{ route('admin.aprendaSobre.index', ['tipo' => 'artigo']) }}" @class([
+                    'rounded-md px-4 py-2 font-semibold',
+                    'bg-[#629643] text-white' => $tipoSelecionado === 'artigo',
+                    'bg-[#ebf2fa] text-[#05668d] hover:bg-[#dce8f4]' =>
+                        $tipoSelecionado !== 'artigo',
+                ])>
+                    Artigos
+                </a>
+                <a href="{{ route('admin.aprendaSobre.index', ['tipo' => 'video']) }}" @class([
+                    'rounded-md px-4 py-2 font-semibold',
+                    'bg-[#629643] text-white' => $tipoSelecionado === 'video',
+                    'bg-[#ebf2fa] text-[#05668d] hover:bg-[#dce8f4]' =>
+                        $tipoSelecionado !== 'video',
+                ])>
+                    Vídeos
+                </a>
+            </div>
 
             @forelse ($aprendaPost as $ap)
                 <div>
@@ -148,7 +174,9 @@
             @empty
                 <div>
                     <div class="text-center text-slate-400"colspan="6">
-                        <p>Nenhuma publicação cadastrada</p>
+                        <p class="py-7">
+                            {{ $tipoSelecionado ? 'Nenhum conteúdo encontrado nesta categoria' : 'Nenhuma publicação cadastrada' }}
+                        </p>
                     </div>
                 </div>
             @endforelse
