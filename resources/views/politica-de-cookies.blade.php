@@ -108,8 +108,7 @@
             <strong>5. Dúvidas e Contato:</strong>
             Se você tiver dúvidas sobre nossa Política de Cookies ou sobre o tratamento de dados pessoais na plataforma,
             entre em contato
-            através do nosso canal de suporte:E-mail de Suporte: [seu-email@sua-empresa.com.br]Localização: Marília/SP -
-            Brasil
+            através do nosso canal de suporte: todosporum@gmail - Marília/SP.
         </p>
 
     </div>

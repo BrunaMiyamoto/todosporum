@@ -32,4 +32,9 @@ class Postagem extends Model
             ->whereNull('comentario_pai_id')
             ->with('usuario', 'respostas');
     }
+
+    public function todosComentarios(): HasMany
+    {
+        return $this->hasMany(Comentario::class, 'postagem_id');
+    }
 }

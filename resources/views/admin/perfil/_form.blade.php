@@ -73,9 +73,14 @@
                   <select name="genero" id="genero"
                       class="bg-[#ebf2fa] border-none rounded-2xl text-[#333333] p-2.5">
                       <option value="">Selecione...</option>
-                      <option {{ old("genero, $perfil->genero") }} value="Masculino">Masculino</option>
-                      <option {{ old("genero, $perfil->genero") }} value="Feminino">Feminino</option>
-                      <option {{ old("genero, $perfil->genero") }} value="Não informado">Prefiro não me identificar
+                      <option value="Masculino" @selected(old('genero', $perfil->genero) === 'Masculino')>
+                          Masculino
+                      </option>
+                      <option value="Feminino" @selected(old('genero', $perfil->genero) === 'Feminino')>
+                          Feminino
+                      </option>
+                      <option value="Não informado" @selected(old('genero', $perfil->genero) === 'Não informado')>
+                          Prefiro não me identificar
                       </option>
 
 
@@ -117,39 +122,37 @@
               </div>
           </div>
       </div>
-      <fieldset class="border border-slate-500 p-5 my-6">
+      <fieldset class="min-w-0 border border-slate-500 p-5 my-6">
           <legend>DADOS DE ENDEREÇO</legend>
-          <div class=" grid grid-cols-1 gap-6 sm:grid-cols-2 ">
-              <div>
+          <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+              <div class="min-w-0">
                   <div class="grid pb-3">
                       <label for="rua" class="text-[#05668d] font-bold text-sm">Rua:</label>
                       <input type="text" name="rua" id="rua" placeholder="Digite aqui.."
                           value="{{ $perfil->rua }}"
-                          class="bg-[#ebf2fa] border-none
-                        rounded-2xl text-[#333333] py-2.5" />
+                          class="w-full min-w-0 bg-[#ebf2fa] border-none rounded-2xl text-[#333333] p-2.5" />
                   </div>
                   <div class="grid pb-3">
                       <label for="bairro" class="text-[#05668d] font-bold text-sm">Bairro:</label>
                       <input type="text" name="bairro" id="bairro" placeholder="Digite aqui.."
                           value="{{ $perfil->bairro }}"
-                          class="bg-[#ebf2fa] border-none rounded-2xl text-[#333333] py-2.5" />
+                          class="w-full min-w-0 bg-[#ebf2fa] border-none rounded-2xl text-[#333333] p-2.5" />
                   </div>
               </div>
-              <div>
+              <div class="min-w-0">
 
                   <div class="grid pb-3">
                       <label for="numero" class="text-[#05668d] font-bold text-sm">Numero:</label>
                       <input type="text" name="numero" id="numero" placeholder="Digite aqui.."
                           value="{{ $perfil->numero }}"
-                          class="bg-[#ebf2fa] border-none rounded-2xl text-[#333333] py-2.5" />
+                          class="w-full min-w-0 bg-[#ebf2fa] border-none rounded-2xl text-[#333333] p-2.5" />
                   </div>
 
                   <div class="grid pb-3">
                       <label for="cep" class="text-[#05668d] font-bold text-sm">CEP:</label>
                       <input type="text" name="cep" id="cepo" placeholder="Digite aqui.."
                           value="{{ $perfil->cep }}"
-                          class="bg-[#ebf2fa]
-                                        border-none rounded-2xl text-[#333333] py-2.5" />
+                          class="w-full min-w-0 bg-[#ebf2fa] border-none rounded-2xl text-[#333333] p-2.5" />
                   </div>
               </div>
           </div>

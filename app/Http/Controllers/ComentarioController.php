@@ -35,7 +35,11 @@ class ComentarioController extends Controller
             abort(403, 'Você não tem permissão para excluir este comentário');
         }
 
-        $comentario->delete();
+        if ($comentario->respostas()->exists()) {
+            $comentario->update(['excluido' => true]);
+        } else {
+            $comentario->delete();
+        }
 
         return back();
     }

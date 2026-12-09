@@ -51,6 +51,7 @@
                                     <option value="5">Reportar erro no site</option>
                                     <option value="6">Atualização/Correção de dados pessoais</option>
                                     <option value="7">Sugestão de melhoria</option>
+                                    <option value="7">Denúncia</option>
                                 </select>
                             </div>
 

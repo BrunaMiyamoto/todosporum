@@ -13,55 +13,53 @@
         </ul>
     </div>
 
-    <div class="max-w-7xl grid grid-cols-1 sm:grid-cols-[auto_1fr] py-10 gap-7 px-8 mx-auto ">
-        <div class="bg-white rounded-lg shadow-[0px_0px_6px_rgba(0,0,0,0.5)] p-5">
-            <form method="GET" action="{{ route('forumReclamacoes') }}">
-                <h2 class="font-bold text-[#05668d] text-xl pb-4">FILTROS</h2>
-                <h3 class="text-[#e9702a] font-bold pb-1">TAGS</h3>
+    <div class="max-w-7xl grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] py-10 gap-7 px-8 mx-auto ">
+        <div class="bg-white rounded-lg shadow-[0px_0px_6px_rgba(0,0,0,0.5)] p-5 h-fit">
+            <h2 class="font-bold text-[#e9702a] text-xl pb-4">POPULARIDADE</h2>
 
-                @foreach ($tags as $tag)
-                    <input type="checkbox" name="tags[]" id="tag{{ $tag->id }}" value="{{ $tag->id }}"
-                        @if (request('tags') && in_array($tag->id, request('tags'))) checked @endif />
-                    <label for="tag{{ $tag->id }}">{{ $tag->nome }}</label><br />
-                @endforeach
+            <input type="checkbox" name="maisVotados" id="maisVotados" value="1" onchange="this.form.submit()"
+                form="forumFilters" {{ request('maisVotados') ? 'checked' : '' }} />
+            <label for="maisVotados">Mais votados</label><br />
 
-                <br />
-                <h3 class="text-[#e9702a] font-bold pb-1">POPULARIDADE</h3>
-
-                <input type="checkbox" name="TagMaisVotos" id="TagMaisVotos" />
-                <label>Mais Votos</label><br />
-
-                <input type="checkbox" name="TagMaisComentados" id="TagMaisComentados" />
-                <label>Mais Comentados</label><br />
-
-                <button type="submit" class="bg-[#629643] text-white rounded-md px-3 py-1 mt-3">Filtrar</button>
-            </form>
-
-
+            <input type="checkbox" name="maisComentados" id="maisComentados" value="1" onchange="this.form.submit()"
+                form="forumFilters" {{ request('maisComentados') ? 'checked' : '' }} />
+            <label for="maisComentados">Mais comentados</label><br />
 
 
         </div>
 
-        <div class="">
-            <div class=" py-5 sm:flex gap-4 mx-auto ">
+        <div class="min-w-0">
+            <div class="py-5">
+                <form method="GET" action="{{ route('forumReclamacoes') }}" id="forumFilters">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input class="min-w-0 flex-1 bg-[#ebf2fa] rounded-lg text-xs px-3 py-2" type="text"
+                            name="pesquisarPublicacao" id="pesquisarPublicacao"
+                            placeholder="Pesquisar por uma publicação..." value="{{ request('pesquisarPublicacao') }}" />
+                        <button type="submit" aria-label="Pesquisar"
+                            class="bg-[#629643] text-white rounded-lg px-3 py-2 flex justify-center items-center">
+                            <img src="{{ asset('assets/img/icons8-pesquisar (1).svg') }}" alt="" />
+                        </button>
+                        <a href="{{ route('admin.postagem.cadastrar') }}"
+                            class="bg-[#629643] text-white rounded-lg px-4 py-2 flex justify-center items-center whitespace-nowrap">
+                            + Criar Post</a>
+                    </div>
 
-
-                <form method="GET" action="{{ route('forumReclamacoes') }}" class="flex gap-4">
-                    <input class="bg-[#ebf2fa] rounded-lg text-xs sm:w-[720px] w-full my-4 sm:my-0.5 " type="text"
-                        name="pesquisarPublicacao" id="pesquisarPublicacao" placeholder="Pesquisar por uma publicação..."
-                        value="{{ request('pesquisarPublicacao') }}" />
-
-                    <button type="submit"
-                        class="bg-[#629643] text-white rounded-lg px-2 py-1 flex justify-center items-center mb-2 sm:mb-0">
-                        <img src="{{ asset('assets/img/icons8-pesquisar (1).svg') }}" />
-                    </button>
+                    <div class="mt-4 overflow-x-auto pb-2">
+                        <div class="flex w-max min-w-full items-center gap-2">
+                            @foreach ($tags as $tag)
+                                <label for="tag{{ $tag->id }}" class="shrink-0 cursor-pointer">
+                                    <input class="peer sr-only" type="checkbox" name="tags[]" id="tag{{ $tag->id }}"
+                                        value="{{ $tag->id }}" onchange="this.form.submit()"
+                                        @checked(is_array(request('tags')) && in_array($tag->id, request('tags'))) />
+                                    <span
+                                        class="inline-flex rounded-md border border-[#05668d] bg-white px-3 py-2 text-sm text-[#05668d] peer-checked:border-[#629643] peer-checked:bg-[#629643] peer-checked:text-white">
+                                        {{ $tag->nome }}
+                                    </span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
                 </form>
-                <a href="{{ route('admin.postagem.cadastrar') }}"
-                    class="bg-[#629643] text-white rounded-lg px-4 py-1 flex justify-center items-center">
-                    + Criar Post</a>
-
-
-
             </div>
 
             <div>
@@ -77,10 +75,12 @@
                                     @endforeach
                                 </ul>
                             </div>
-                            <div class="text-[#333333]">Reclamação de: {{ $fp->usuario->nome_usuario ?? 'Desconhecido' }}
+                            <div class="text-[#333333]">Reclamação de: {{ $fp->usuario->nome_exibicao ?? 'Desconhecido' }}
                             </div>
                         </div>
-                        <h3 class="text-[#e9702a] font-bold pb-1">{{ $fp->titulo }}
+                        <h3 class="text-[#e9702a] font-bold pb-1">
+                            <a href="{{ route('forumPostagem', $fp->id) }}">{{ $fp->titulo }}</a>
+                        </h3>
                         </h3>
                         <p>
                             <strong>Objetivo:</strong> {{ $fp->conteudo }}
@@ -95,8 +95,34 @@
                                     {{ $fp->curtidas->count() }}
                                 </button>
                             </form>
-                            <img src="{{ asset('assets/img/chat (1).png') }}" width="20" /> 12
+                            <a href="{{ route('forumPostagem', $fp->id) }}" class="flex gap-1 items-center">
+                                <img src="{{ asset('assets/img/chat (1).png') }}" width="20" />
+                                {{ $fp->todos_comentarios_count }}
+                            </a>
+                            <a href="{{ route('contato') }}" aria-label="Denunciar publicação" title="Denunciar publicação"
+                                class="flex items-center text-[#b11a1a] hover:text-[#05668d]">
+                                <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                            </a>
                         </div>
+
+                        @php
+                            $primeiro = $fp->comentarios->where('excluido', false)->first();
+                        @endphp
+
+                        @if ($primeiro)
+                            <div class="border-t border-slate-200 mt-4 pt-3 text-sm">
+                                <p class="text-[#05668d] font-bold">
+                                    {{ $primeiro->usuario->nome_exibicao ?? 'Desconhecido' }}</p>
+                                <p class="text-[#333333]">{{ Str::limit($primeiro->conteudo, 120) }}</p>
+
+                                @if ($fp->todos_comentarios_count > 1)
+                                    <a href="{{ route('forumPostagem', $fp->id) }}"
+                                        class="text-[#e9702a] font-bold text-xs">
+                                        Ver tudo ({{ $fp->todos_comentarios_count }} comentários)
+                                    </a>
+                                @endif
+                            </div>
+                        @endif
                     </section>
                 @empty
 

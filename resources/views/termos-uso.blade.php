@@ -103,17 +103,16 @@
             Plataforma/Empresa] ou de seus licenciantes, sendo protegidos pela legislação de direitos autorais e propriedade
             industrial.
         </p>
-        <p class="text-justify mb-24 py-3 px-8">
+        <p class="text-justify py-3 px-8">
             <strong>6. Modificações dos Termos:</strong>
             A Plataforma reserva-se o direito de alterar estes Termos de Uso a qualquer momento. Alterações substanciais
             serão informadas com antecedência através do site ou e-mail. A continuidade do uso do serviço após a atualização
             implica a aceitação tácita dos novos termos.
-
-            7. Foro e Legislação Aplicável
-            Estes Termos são regidos e interpretados segundo as leis da República Federativa do Brasil. Fica eleito o Foro
-            da Comarca de Marília, Estado de São Paulo, para dirimir qualquer controvérsia decorrente deste documento, com
-            renúncia expressa a qualquer outro, por mais privilegiado que seja.
         </p>
+        <p class="text-justify mb-24 py-3 px-8"> <strong>7. Foro e Legislação Aplicável</strong> Estes Termos são regidos e
+            interpretados segundo as leis da República Federativa do Brasil. Fica eleito o Foro
+            da Comarca de Marília, Estado de São Paulo, para dirimir qualquer controvérsia decorrente deste documento, com
+            renúncia expressa a qualquer outro, por mais privilegiado que seja.</p>
 
     </div>
 @endsection

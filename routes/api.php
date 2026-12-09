@@ -31,3 +31,8 @@ Route::apiResource('postagens', PostagemApiController::class)
 // Postagens: consulta pública
 Route::apiResource('postagens', PostagemApiController::class)
     ->only(['index', 'show']);
+
+
+
+Route::apiResource('aprendasobre', AprendaApiController::class)
+    ->only(['index', 'show']);

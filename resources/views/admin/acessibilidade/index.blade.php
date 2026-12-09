@@ -96,11 +96,17 @@
                 <div class="py-5">
                     <label for="tamanhofonte" class="text-[#05668d] font-bold text-sm">Tamanho da Fonte:</label>
                     <select name="tamanhofonte" id="tamanhofonte"
-                        class="bg-[#ebf2fa] border-none rounded-md text-[#333333]">
+                        class="bg-[#ebf2fa] border-none rounded-md text-[#333333]" required>
                         <option value="">Selecione...</option>
-                        <option value="pequeno">Pequeno</option>
-                        <option value="medio">Médio</option>
-                        <option value="grande">Grande</option>
+                        <option value="pequeno" @selected(old('tamanhofonte', auth()->user()->tamanho_fonte) === 'pequeno')>
+                            Pequeno
+                        </option>
+                        <option value="medio" @selected(old('tamanhofonte', auth()->user()->tamanho_fonte) === 'medio')>
+                            Médio
+                        </option>
+                        <option value="grande" @selected(old('tamanhofonte', auth()->user()->tamanho_fonte) === 'grande')>
+                            Grande
+                        </option>
                     </select>
                 </div>
 
@@ -113,7 +119,7 @@
 
 
             </div>
-
+        </form>
 
     </div>
 @endsection

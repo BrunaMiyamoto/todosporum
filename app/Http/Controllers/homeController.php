@@ -17,7 +17,14 @@ class homeController extends Controller
 
     public function forumDuvidas(Request $request)
     {
-        $forum = Postagem::where('categorias', 'duvida')->with("tags", "usuario", "curtidas");
+
+
+        $forum = Postagem::where('categorias', 'duvida')
+            ->with("tags", "usuario", "curtidas", "comentarios")
+            ->withCount([
+                'curtidas',
+                'todosComentarios' => fn($q) => $q->where('excluido', false),
+            ]);
 
 
         if ($request->filled("pesquisarPublicacao")) {
@@ -33,6 +40,13 @@ class homeController extends Controller
             });
         }
 
+        if ($request->boolean('maisVotados')) {
+            $forum->orderByDesc('curtidas_count');
+        }
+
+        if ($request->boolean('maisComentados')) {
+            $forum->orderByDesc('todos_comentarios_count');
+        }
 
         $forum = $forum->orderByDesc('updated_at')->paginate(3)->withQueryString();
 
@@ -44,7 +58,12 @@ class homeController extends Controller
 
     public function forumProjetos(Request $request)
     {
-        $forum = Postagem::where('categorias', 'projeto')->with("tags", "usuario", "curtidas");
+        $forum = Postagem::where('categorias', 'projeto')
+            ->with("tags", "usuario", "curtidas", "comentarios")
+            ->withCount([
+                'curtidas',
+                'todosComentarios' => fn($q) => $q->where('excluido', false),
+            ]);
 
         if ($request->filled("pesquisarPublicacao")) {
             $busca = $request->pesquisarPublicacao;
@@ -59,9 +78,15 @@ class homeController extends Controller
             });
         }
 
+        if ($request->boolean('maisVotados')) {
+            $forum->orderByDesc('curtidas_count');
+        }
+
+        if ($request->boolean('maisComentados')) {
+            $forum->orderByDesc('todos_comentarios_count');
+        }
 
         $forum = $forum->orderByDesc('updated_at')->paginate(3)->withQueryString();
-
 
         return view("forum-projetos", [
             "forum" => $forum,
@@ -71,8 +96,13 @@ class homeController extends Controller
 
     public function forumReclamacoes(Request $request)
     {
-        $forum = Postagem::where('categorias', 'reclamacao')->with("tags", "usuario", "curtidas");
 
+        $forum = Postagem::where('categorias', 'reclamacao')
+            ->with("tags", "usuario", "curtidas", "comentarios")
+            ->withCount([
+                'curtidas',
+                'todosComentarios' => fn($q) => $q->where('excluido', false),
+            ]);
 
         if ($request->filled("pesquisarPublicacao")) {
             $busca = $request->pesquisarPublicacao;
@@ -87,12 +117,31 @@ class homeController extends Controller
             });
         }
 
+        if ($request->boolean('maisVotados')) {
+            $forum->orderByDesc('curtidas_count');
+        }
+
+        if ($request->boolean('maisComentados')) {
+            $forum->orderByDesc('todos_comentarios_count');
+        }
 
         $forum = $forum->orderByDesc('updated_at')->paginate(3)->withQueryString();
 
         return view("forum-reclamacoes", [
             "forum" => $forum,
             "tags" => Tag::all()
+        ]);
+    }
+
+
+    public function postagem(string $id)
+    {
+        $postagem = Postagem::with("tags", "usuario", "curtidas", "comentarios")
+            ->withCount(['todosComentarios' => fn($q) => $q->where('excluido', false)])
+            ->findOrFail($id);
+
+        return view("forum-postagem", [
+            "postagem" => $postagem
         ]);
     }
 
@@ -191,5 +240,11 @@ class homeController extends Controller
     {
 
         return view("termos-uso");
+    }
+
+    public function faq()
+    {
+
+        return view("faq");
     }
 }

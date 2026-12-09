@@ -45,7 +45,7 @@ class PerfilController extends Controller
             'bairro' => "nullable",
             'numero' => "nullable",
             'cidade' => "nullable",
-            "nome_usuario" => "required",
+            "nome_usuario" => "nullable",
             "descricao" => "nullable",
             "imagem" => "image|mimes:jpge,jpg, png,webp|max:2048"
 
@@ -110,7 +110,7 @@ class PerfilController extends Controller
             'bairro' => "nullable",
             'numero' => "nullable",
             'cidade' => "nullable",
-            "nome_usuario" => "required",
+            "nome_usuario" => "nullable",
             "descricao" => "nullable",
             "imagem" => "image|mimes:jpge,jpg, png,webp|max:2048"
 

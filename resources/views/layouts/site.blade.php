@@ -17,7 +17,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 
-    @vite(['resources/css/app.css'])
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 {{--  bg-[#9ec1e9] cor de teste fundo cabeçalho, fer gostou!! --}}
@@ -51,14 +53,31 @@
                                 href="{{ route('contato') }}"class="text-orange-500 font-bold text-sm hover:text-bg-sky-700 py-2">Contato</a>
                         </li>
                     </ul>
-                    <a href="{{ route('login') }}" class="btn-login"
-                        class="bg-orange-500 text-blue-50 py-7 px-8 rounded-s text-sm font-bold hidden"><i
-                            class="fa-solid fa-right-from-bracket"></i>Login/Registre-se</a>
+                    @auth
+                        <a href="{{ route('admin.perfil.index') }}" class="btn-login"
+                            aria-label="Acessar perfil de {{ auth()->user()->nome_usuario ?? auth()->user()->nome }}">
+                            <i class="fa-solid fa-user mr-2" aria-hidden="true"></i>
+                            {{ auth()->user()->nome_usuario ?? auth()->user()->nome }}
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="btn-login">
+                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Login/Registre-se
+                        </a>
+                    @endauth
                 </nav>
             </div>
             <div class="btn-desk" class="hover:text-sky-700 bg-orange-500">
-                <a href="{{ route('login') }}" class="btn-login"><i
-                        class="fa-solid fa-right-from-bracket"></i>Login/Registre-se</a>
+                @auth
+                    <a href="{{ route('admin.perfil.index') }}" class="btn-login"
+                        aria-label="Acessar perfil de {{ auth()->user()->nome_usuario ?? auth()->user()->nome }}">
+                        <i class="fa-solid fa-user mr-2" aria-hidden="true"></i>
+                        {{ auth()->user()->nome_usuario ?? auth()->user()->nome }}
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="btn-login">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Login/Registre-se
+                    </a>
+                @endauth
             </div>
 
             <button class="hamburguer" id="btn-menu" class="hamburguer" aria-label="abrirMenu" aria-expanded="false">
@@ -109,6 +128,9 @@
                     </li>
                     <li>
                         <a href="{{ route('sobreNos') }}">Nossos objetivos</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('faq') }}">FAQ</a>
                     </li>
                 </ul>
 
