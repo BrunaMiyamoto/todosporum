@@ -36,3 +36,6 @@ Route::apiResource('postagens', PostagemApiController::class)
 
 Route::apiResource('aprendasobre', AprendaApiController::class)
     ->only(['index', 'show']);
+Route::apiResource('aprendasobre', AprendaApiController::class)
+    ->except(['index', 'show'])
+    ->middleware('auth:sanctum');

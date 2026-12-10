@@ -37,7 +37,7 @@
                 </p>
             </div>
             <div class="w-full flex justify-center">
-                <img src="assets/img/pexels-joey-lu-49400-186537.jpg" alt="Avenida movimentada"
+                <img src="assets/img/priscila-oliveira-SqEwXXu5aSk-unsplash.jpg" alt="Avenida movimentada"
                     class="w-full h-auto object-cover rounded-lg shadow-md" />
             </div>
 
