@@ -1,59 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Todos Por Um — Plataforma Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Plataforma para cidadãos de Marília (SP) compartilharem ideias, dúvidas e reclamações e acompanharem projetos de lei, aproximando a população das decisões da cidade.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase_Auth-FFCA28?logo=firebase&logoColor=black)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+🏆 Semifinalista do **Empreenda Senac 2026** (categoria Cursos Técnicos) · Ideia validada com **95 participantes**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Sobre o projeto
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O "Todos Por Um" nasceu com a missão de criar uma ponte de conexão e suporte, buscando facilitar o acesso a informações importantes, ao exercicio da cidadania e o fortalecimento de redes de colaboração. Acreditamos que a tecnologia deve ser um meio para humanizar processos e aproximar pessoas, e este projeto é a materialização dessa ideia.
 
-## Learning Laravel
+Este repositório contém a **aplicação web e a API**. O [aplicativo mobile em Flutter](https://github.com/BrunaMiyamoto/app_todosporum) usa o mesmo backend e a mesma autenticação: a conta criada em um funciona no outro.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Status do Desenvolvimento
+O projeto está em **desenvolvimento ativo**. Novas funcionalidades e refatorações são implementadas conforme a progressão do nosso aprendizado acadêmico.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🌐 Demonstração
 
-## Laravel Sponsors
+👉 [todosporum.infinityfreeapp.com](https://todosporum.infinityfreeapp.com/?i=1)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+> ⚠️ Versão de demonstração em hospedagem gratuita. Pode estar fora do ar e **não inclui as implementações mais recentes**.
 
-### Premium Partners
+## ✨ Funcionalidades
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Autenticação com Firebase (Google e telefone com SMS), integrada ao Laravel por validação de token
+- Cadastro e perfil de usuário, com edição de dados
+- Fórum de postagens (ideias, dúvidas e reclamações)
+- Curtidas e comentários nas postagens
+- API compartilhada com o app mobile (`/api/firebase-login`)
 
-## Contributing
+## 🛠️ Tecnologias
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Camada | Tecnologia |
+|---|---|
+| Back-end | PHP 8.4, Laravel |
+| Front-end | Blade, JavaScript, Tailwind CSS |
+| Banco de dados | MySQL |
+| Autenticação | Firebase Authentication |
+| Versionamento | Git e GitHub |
 
-## Code of Conduct
+## 🏗️ Como a autenticação funciona
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. O usuário entra pelo Firebase (web ou app).
+2. O cliente envia o token para `POST /api/firebase-login`.
+3. O Laravel valida o token, cria ou recupera o usuário e abre a sessão.
 
-## Security Vulnerabilities
+## 🚀 Como executar
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Pré-requisitos
+- PHP >= 8.4.1
+- Composer
+- Node.js e npm
+- MySQL
+- Projeto no Firebase com Authentication ativado
 
-## License
+### Instalação
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+git clone https://github.com/BrunaMiyamoto/todosporum.git
+cd todosporum
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure o banco e as credenciais do Firebase no `.env`, depois:
+
+```bash
+php artisan migrate
+npm run dev
+php artisan serve
+```
+
+Acesse: http://localhost:8000
+
+## 🔐 Variáveis de ambiente
+
+Nenhuma chave real é versionada. Use o `.env.example` como base e preencha com as suas credenciais.
+
+## 🗺️ Próximos passos
+
+- [ ] Testes automatizados
+- [ ] Votação de projetos de lei
+- [ ] Atualizar a versão hospedada
+
+## 🎓 Contexto
+
+Projeto de conclusão do curso Técnico em Informática para Internet — Senac Marília (2026).
+
+## 🤖 Uso de IA
+
+Parte do desenvolvimento contou com o apoio de ferramentas de IA para tirar dúvidas, depurar e revisar código. As decisões de arquitetura, a integração e os testes foram feitos por mim.
